@@ -1,0 +1,29 @@
+{
+  "agents": [
+    {
+      "agent_id": "69a31b12235af8082e3d8d28",
+      "name": "Pipeline Orchestrator Agent",
+      "type": "single",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false
+      }
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "Pipeline Trigger", "nodeCategory": "input"},
+      {"id": "pipeline_orchestrator", "type": "Agent", "label": "Pipeline Orchestrator Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Pipeline Results", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "pipeline_orchestrator"},
+      {"source": "pipeline_orchestrator", "target": "output_node"}
+    ]
+  }
+}

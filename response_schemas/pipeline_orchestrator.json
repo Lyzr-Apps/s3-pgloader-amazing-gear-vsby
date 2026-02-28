@@ -1,0 +1,24 @@
+{
+  "agent_name": "Pipeline Orchestrator Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "job_id": "string",
+    "status": "string (success|partial_success|failed|running)",
+    "started_at": "string (ISO timestamp)",
+    "completed_at": "string (ISO timestamp)",
+    "duration_seconds": "number",
+    "files_found": "number",
+    "files_processed": "number",
+    "total_records": "number",
+    "records_inserted": "number",
+    "records_updated": "number",
+    "records_skipped": "number",
+    "records_failed": "number",
+    "error_rate": "number",
+    "errors": "array of {file, record, error_message}",
+    "logs": "array of {timestamp, level, message}",
+    "summary": "string"
+  }
+}

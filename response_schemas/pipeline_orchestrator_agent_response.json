@@ -1,0 +1,76 @@
+{
+  "agent_name": "Pipeline Orchestrator Agent",
+  "agent_id": "69a31b12235af8082e3d8d28",
+  "description": "Orchestrates the S3-to-PostgreSQL data pipeline \u2014 triggers file download, validates JSON schema, manages batch insertion with upsert/skip/overwrite logic, handles errors with retry mechanisms, and generates detailed processing summaries with record counts and failure logs",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "job_id": "string",
+    "status": "string",
+    "started_at": "string",
+    "completed_at": "string",
+    "duration_seconds": "number",
+    "files_found": "number",
+    "files_processed": "number",
+    "total_records": "number",
+    "records_inserted": "number",
+    "records_updated": "number",
+    "records_skipped": "number",
+    "records_failed": "number",
+    "error_rate": "number",
+    "errors": [
+      {
+        "file": "string",
+        "record": "string",
+        "error_message": "string"
+      }
+    ],
+    "logs": [
+      {
+        "timestamp": "string",
+        "level": "string",
+        "message": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "job_id": "Unique identifier for this pipelinerun",
+    "status": "Current status of the pipeline job",
+    "started_at": "ISO timestamp when job started",
+    "completed_at": "ISO timestamp when job completed",
+    "duration_seconds": 0,
+    "files_found": 0,
+    "files_processed": 0,
+    "total_records": 0,
+    "records_inserted": 0,
+    "records_updated": 0,
+    "records_skipped": 0,
+    "records_failed": 0,
+    "error_rate": 0,
+    "errors": [
+      {
+        "file": "sample string",
+        "record": "sample string",
+        "error_message": "sample string"
+      }
+    ],
+    "logs": [
+      {
+        "timestamp": "sample string",
+        "level": "sample string",
+        "message": "sample string"
+      }
+    ],
+    "summary": "Human-readable summary of the pipeline run"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

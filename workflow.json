@@ -1,0 +1,11 @@
+{
+  "nodes": [
+    {"id": "input_node", "type": "Input", "label": "Pipeline Trigger", "nodeCategory": "input"},
+    {"id": "pipeline_orchestrator", "type": "Agent", "label": "Pipeline Orchestrator Agent", "nodeCategory": "agent"},
+    {"id": "output_node", "type": "Output", "label": "Pipeline Results", "nodeCategory": "end"}
+  ],
+  "edges": [
+    {"source": "input_node", "target": "pipeline_orchestrator"},
+    {"source": "pipeline_orchestrator", "target": "output_node"}
+  ]
+}
